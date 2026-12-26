@@ -35,8 +35,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .hero h1 em{font-style:normal;color:var(--lime)}
 .hero p{margin:0;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px}
 .lede{display:flex;flex-direction:column;gap:10px;max-width:420px}
-.hero p.src{display:block;color:var(--ink);font-size:14px;line-height:1.45;border-left:3px solid var(--lime);padding-left:10px}
-.hero p.src a{color:var(--lime);font-weight:700;white-space:nowrap}
+.hero p.src{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+.hero p.src a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .live{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(212,255,58,.6);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(212,255,58,0)}100%{box-shadow:0 0 0 0 rgba(212,255,58,0)}}
 </style>
@@ -44,7 +44,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 <div class="wrap">
   <header class="hero">
     <h1>Mercado<br>da <em>bola</em></h1>
-    <div class="lede"><p class="src">Rumores tirados de posts públicos nas redes sociais, não confirmações. <a href="#como-funciona">Como funciona</a></p><p><span class="live"></span><span id="upd">Série A 2027</span></p></div>
+    <div class="lede"><p class="src">Rumores de posts públicos nas redes, não confirmações · <a href="#como-funciona">como funciona</a></p><p><span class="live"></span><span id="upd">Série A 2027</span></p></div>
   </header>
 </div>
 
@@ -209,7 +209,7 @@ function mount(el){
     const yt=url.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);
     if(tw){el.innerHTML='';script('https://platform.twitter.com/widgets.js',()=>{
       if(!(window.twttr&&twttr.widgets&&twttr.widgets.createTweet))return fail();
-      twttr.widgets.createTweet(tw[1],el,{theme:'dark',dnt:true,lang:'pt'}).then(n=>n?ok():fail()).catch(fail)});return}
+      twttr.widgets.createTweet(tw[1],el,{theme:'dark',dnt:true,lang:'pt'}).then(n=>{if(!n)return fail();setTimeout(()=>{const f=el.querySelector('iframe');(f&&f.offsetHeight<150)?fail():ok()},2500)}).catch(fail)});return}
     if(yt){el.innerHTML=`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="Vídeo do YouTube" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;return}
     el.innerHTML=`<blockquote class="instagram-media" data-instgrm-permalink="${esc(url)}" data-instgrm-version="14" style="width:100%;min-width:280px;margin:0"><a href="${esc(url)}" target="_blank" rel="noopener">Abrir post ↗</a></blockquote>`;
     script('https://www.instagram.com/embed.js',()=>window.instgrm&&instgrm.Embeds.process());

@@ -124,9 +124,9 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .method h2{font-family:var(--disp);font-weight:400;font-size:22px;text-transform:uppercase;color:var(--ink);margin:0 0 6px}
 </style>
 <div class="wrap"><section class="method" id="como-funciona"><h2>Como funciona</h2>
-Os rumores vêm de posts públicos no X, Instagram e YouTube sobre os 20 clubes da Série A 2027, coletados com a Stilingue. Cada post é lido e classificado: quem é o jogador, de onde sai, para onde vai e em que estágio está a conversa. O estágio de cada jogador é o mais avançado que alguma fonte reportou; "esfriou" quer dizer que a última notícia foi de recusa ou desistência. Opiniões de torcedor não contam como fonte, e movimentações de dirigentes e técnicos ficam de fora. Os posts exibidos pertencem a quem os publicou e aparecem por incorporação oficial das próprias redes: nada é copiado nem armazenado aqui além do link.
-<div id="removal" hidden><h2 style="margin-top:22px">Quer seu post fora daqui?</h2>
-Se um post seu aparece no site e você prefere que ele não apareça, escreva para <a id="contact" href="#" style="color:var(--lime);font-weight:700"></a> com o link do post. Ele sai na atualização seguinte, sem precisar justificar.</div>
+Os rumores vêm de posts públicos no X, Instagram e YouTube sobre os 20 clubes da Série A 2027, coletados com a Stilingue. Cada post é lido e classificado: quem é o jogador, de onde sai, para onde vai e em que estágio está a conversa. O estágio de cada jogador é o mais avançado que alguma fonte reportou; "esfriou" quer dizer que a última notícia foi de recusa ou desistência. Opiniões de torcedor não contam como fonte, e movimentações de dirigentes e técnicos ficam de fora. A leitura e a classificação dos posts são feitas com ajuda de inteligência artificial e podem conter erros; se encontrar algum, avise pelo contato abaixo. Os posts exibidos pertencem a quem os publicou e aparecem por incorporação oficial das próprias redes: nada é copiado nem armazenado aqui além do link.
+<div id="removal"><h2 style="margin-top:22px">Quer seu post fora daqui?</h2>
+Se um post seu aparece no site e você prefere que ele não apareça, mande uma mensagem para <a href="https://x.com/peumeirelles" target="_blank" rel="noopener" style="color:var(--lime);font-weight:700">@peumeirelles</a> no X com o link do post. Ele sai na atualização seguinte, sem precisar justificar.</div>
 </section></div>
 
 <script>
@@ -156,8 +156,6 @@ const abbr=c=>K(c)?K(c)[0]:(!c||c==='?')?'?':c==='Sem clube'?'—':(c.replace(/[
 const col=c=>K(c)?K(c)[1]:'#2E333A';
 const sh=c=>{if(CREST[c])return `<img class="crimg" src="${esc(CREST[c])}" alt="" loading="lazy" onerror="this.outerHTML=''">`;const k=CLUBS[c];return `<span class="sh" style="background:${k?k[1]:'#2E333A'};color:${k?k[2]:'#fff'};${k&&k[1]==='#1B1D20'?'box-shadow:inset 0 0 0 2px #fff':''}">${esc(abbr(c))}</span>`};
 const fmt=s=>{const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
-const CONTACT='';
-if(CONTACT){document.getElementById('removal').hidden=false;const a=document.getElementById('contact');a.textContent=CONTACT;a.href='mailto:'+CONTACT}
 let DATA=[],team=null,onlyDone=false,shown=12;const STEP=12;
 const dirOf=(p,t)=>!t?null:p.origem===t?'out':(p.destino===t||p.outros.some(o=>o.clube===t))?'in':null;
 function view(p,t){if(!t||p.origem===t){const tie=p.outros.filter(o=>o.estagio===p.estagio);if(!t&&tie.length&&p.estagio!=='Oficial'&&p.estagio!=='Acertado')return {dest:p.destino,stage:p.estagio,many:[p.destino,...tie.map(o=>o.clube)]};return {dest:p.destino,stage:p.estagio}}if(p.destino===t)return {dest:p.destino,stage:p.estagio};const o=p.outros.find(x=>x.clube===t);return o?{dest:o.clube,stage:o.estagio}:{dest:p.destino,stage:p.estagio}}

@@ -11,6 +11,7 @@
 <style>
 :root{--bg:#0A0B0D;--panel:#14171B;--line:#23272D;--ink:#F3F3EF;--muted:#9AA0A8;--lime:#D4FF3A;
 --s0:#8A9097;--s1:#5B8CFF;--s2:#FF9F2E;--s3:#3DDC84;--s4:#D4FF3A;--sx:#6B7078;--disp:'Anton',Impact,sans-serif}
+html{scroll-padding-top:150px}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
@@ -34,7 +35,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .hero h1 em{font-style:normal;color:var(--lime)}
 .hero p{margin:0;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px}
 .lede{display:flex;flex-direction:column;gap:10px;max-width:420px}
-.hero p.src{display:block;color:var(--ink);font-size:15px;line-height:1.45;border-left:3px solid var(--lime);padding-left:12px}
+.hero p.src{display:block;color:var(--ink);font-size:14px;line-height:1.45;border-left:3px solid var(--lime);padding-left:10px}
+.hero p.src a{color:var(--lime);font-weight:700;white-space:nowrap}
 .live{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(212,255,58,.6);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(212,255,58,0)}100%{box-shadow:0 0 0 0 rgba(212,255,58,0)}}
 </style>
@@ -42,7 +44,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 <div class="wrap">
   <header class="hero">
     <h1>Mercado<br>da <em>bola</em></h1>
-    <div class="lede"><p class="src">Rumores de contratação da Série A garimpados em posts públicos de redes sociais. Não são confirmações: cada card mostra em que pé está a conversa e quem deu a notícia.</p><p><span class="live"></span><span id="upd">Série A 2027</span></p></div>
+    <div class="lede"><p class="src">Rumores tirados de posts públicos nas redes sociais, não confirmações. <a href="#como-funciona">Como funciona</a></p><p><span class="live"></span><span id="upd">Série A 2027</span></p></div>
   </header>
 </div>
 
@@ -121,8 +123,10 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .method{border-top:1px solid var(--line);padding:26px 0 56px;font-size:13px;color:var(--muted);max-width:760px}
 .method h2{font-family:var(--disp);font-weight:400;font-size:22px;text-transform:uppercase;color:var(--ink);margin:0 0 6px}
 </style>
-<div class="wrap"><section class="method"><h2>Como funciona</h2>
-Os rumores vêm de posts públicos no X, Instagram e YouTube sobre os 20 clubes da Série A 2027, coletados com a Stilingue. Cada post é lido e classificado: quem é o jogador, de onde sai, para onde vai e em que estágio está a conversa. O estágio de cada jogador é o mais avançado que alguma fonte reportou; "esfriou" quer dizer que a última notícia foi de recusa ou desistência. Opiniões de torcedor não contam como fonte, e movimentações de dirigentes e técnicos ficam de fora. Os posts exibidos pertencem a quem os publicou.
+<div class="wrap"><section class="method" id="como-funciona"><h2>Como funciona</h2>
+Os rumores vêm de posts públicos no X, Instagram e YouTube sobre os 20 clubes da Série A 2027, coletados com a Stilingue. Cada post é lido e classificado: quem é o jogador, de onde sai, para onde vai e em que estágio está a conversa. O estágio de cada jogador é o mais avançado que alguma fonte reportou; "esfriou" quer dizer que a última notícia foi de recusa ou desistência. Opiniões de torcedor não contam como fonte, e movimentações de dirigentes e técnicos ficam de fora. Os posts exibidos pertencem a quem os publicou e aparecem por incorporação oficial das próprias redes: nada é copiado nem armazenado aqui além do link.
+<div id="removal" hidden><h2 style="margin-top:22px">Quer seu post fora daqui?</h2>
+Se um post seu aparece no site e você prefere que ele não apareça, escreva para <a id="contact" href="#" style="color:var(--lime);font-weight:700"></a> com o link do post. Ele sai na atualização seguinte, sem precisar justificar.</div>
 </section></div>
 
 <script>
@@ -152,6 +156,8 @@ const abbr=c=>K(c)?K(c)[0]:(!c||c==='?')?'?':c==='Sem clube'?'—':(c.replace(/[
 const col=c=>K(c)?K(c)[1]:'#2E333A';
 const sh=c=>{if(CREST[c])return `<img class="crimg" src="${esc(CREST[c])}" alt="" loading="lazy" onerror="this.outerHTML=''">`;const k=CLUBS[c];return `<span class="sh" style="background:${k?k[1]:'#2E333A'};color:${k?k[2]:'#fff'};${k&&k[1]==='#1B1D20'?'box-shadow:inset 0 0 0 2px #fff':''}">${esc(abbr(c))}</span>`};
 const fmt=s=>{const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
+const CONTACT='';
+if(CONTACT){document.getElementById('removal').hidden=false;const a=document.getElementById('contact');a.textContent=CONTACT;a.href='mailto:'+CONTACT}
 let DATA=[],team=null,onlyDone=false,shown=12;const STEP=12;
 const dirOf=(p,t)=>!t?null:p.origem===t?'out':(p.destino===t||p.outros.some(o=>o.clube===t))?'in':null;
 function view(p,t){if(!t||p.origem===t){const tie=p.outros.filter(o=>o.estagio===p.estagio);if(!t&&tie.length&&p.estagio!=='Oficial'&&p.estagio!=='Acertado')return {dest:p.destino,stage:p.estagio,many:[p.destino,...tie.map(o=>o.clube)]};return {dest:p.destino,stage:p.estagio}}if(p.destino===t)return {dest:p.destino,stage:p.estagio};const o=p.outros.find(x=>x.clube===t);return o?{dest:o.clube,stage:o.estagio}:{dest:p.destino,stage:p.estagio}}
@@ -161,7 +167,7 @@ const list=()=>DATA.filter(p=>(!team||dirOf(p,team))&&(!onlyDone||done(view(p,te
 function card(p){
   const v=view(p,team),d=dirOf(p,team),k=STAGES.indexOf(v.stage),cold=v.stage==='Esfriou';
   const others=v.many?p.outros.filter(o=>!v.many.includes(o.clube)):p.outros.filter(o=>o.clube!==v.dest);
-  const emb=(p.embeds&&p.embeds[v.dest])||p.embed;
+  const cands=((p.embeds&&p.embeds[v.dest])||[]).concat(...Object.values(p.embeds||{})).filter((u,i,a)=>u&&a.indexOf(u)===i);const emb=cands[0];
   const many=v.many?(v.many.length>2?v.many.slice(0,-1).join(', ')+' ou '+v.many.at(-1):v.many.join(' ou ')):null;
   return `<article class="card">
   <div class="hero-c" aria-hidden="true"><div class="a" style="background:${col(p.origem)}"></div><div class="b" style="background:${v.many?'#2E333A':col(v.dest)}"></div><div class="fade"></div>
@@ -173,7 +179,7 @@ function card(p){
     <div class="prog${cold?' cold':''}" aria-hidden="true">${STAGES.map((_,i)=>`<span style="${!cold&&i<=k?'background:'+SCOL[v.stage]:''}"></span>`).join('')}</div>
     <div class="steps" aria-hidden="true">${SHORT.map((s,i)=>`<span class="${i===k?'on':''}">${s}</span>`).join('')}</div>
     ${others.length?`<div class="also">Também citados: ${others.map(o=>`<b>${esc(o.clube)}</b> (${esc(o.estagio.toLowerCase())})`).join(' · ')}</div>`:''}
-    ${emb?`<div class="embed" data-url="${esc(emb)}"><div class="ph">Carregando post…<a href="${esc(emb)}" target="_blank" rel="noopener">Abrir post ↗</a></div></div>`:''}
+    ${emb?`<div class="embed" data-urls="${esc(cands.join(' '))}"><div class="ph">Carregando post…<a href="${esc(emb)}" target="_blank" rel="noopener">Abrir post ↗</a></div></div>`:''}
     <div class="foot"><span>${p.fontes} ${p.fontes===1?'fonte':'fontes'}${p.fonte_original?' · orig. '+esc(p.fonte_original):''} · ${fmt(p.ultima)}</span><button aria-expanded="false">Ver posts (${p.posts.length})</button></div>
     <div class="posts">${p.posts.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>@${esc(x.autor)}</b><span>${x.rede==='Twitter'?'X':esc(x.rede)} · ${fmt(x.data)}</span></a>`).join('')}</div>
   </div></article>`;
@@ -193,14 +199,23 @@ function render(){
 const loaded={};
 function script(src,cb){if(!loaded[src])loaded[src]=new Promise(r=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=r;s.onerror=r;document.body.appendChild(s)});loaded[src].then(cb)}
 function mount(el){
-  const url=el.dataset.url;if(el.dataset.done)return;el.dataset.done=1;
-  const yt=url.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);
-  if(yt){el.innerHTML=`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="Vídeo do YouTube" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;return}
-  const ph=el.innerHTML;
-  if(/instagram\.com/.test(url)){el.innerHTML=`<blockquote class="instagram-media" data-instgrm-permalink="${esc(url)}" data-instgrm-version="14" style="width:100%;min-width:280px;margin:0">${ph}</blockquote>`;script('https://www.instagram.com/embed.js',()=>window.instgrm&&instgrm.Embeds.process())}
-  else if(/(twitter|x)\.com/.test(url)){el.innerHTML=`<blockquote class="twitter-tweet" data-theme="dark" data-lang="pt" data-dnt="true"><a href="${esc(url.replace('twitter.com','x.com'))}"></a></blockquote>`;script('https://platform.twitter.com/widgets.js',()=>window.twttr&&twttr.widgets&&twttr.widgets.load(el))}
-  setTimeout(()=>{if(el.querySelector('iframe'))el.classList.add('tall')},2500);
-  setTimeout(()=>{if(!el.querySelector('iframe'))el.innerHTML=`<div class="ph">Não deu para mostrar o post aqui.<a href="${esc(url)}" target="_blank" rel="noopener">Abrir post ↗</a></div>`},9000);
+  if(el.dataset.done)return;el.dataset.done=1;
+  const urls=el.dataset.urls.split(' ');let k=0;
+  const fail=()=>{k++;if(k<urls.length)tryOne();else el.innerHTML=`<div class="ph">Não deu para mostrar o post aqui.<a href="${esc(urls[0])}" target="_blank" rel="noopener">Abrir post ↗</a></div>`};
+  const ok=()=>setTimeout(()=>el.classList.add('tall'),1500);
+  function tryOne(){
+    const url=urls[k];el.classList.remove('tall');
+    const tw=url.match(/(?:twitter|x)\.com\/[^/]+\/status\/(\d+)/);
+    const yt=url.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);
+    if(tw){el.innerHTML='';script('https://platform.twitter.com/widgets.js',()=>{
+      if(!(window.twttr&&twttr.widgets&&twttr.widgets.createTweet))return fail();
+      twttr.widgets.createTweet(tw[1],el,{theme:'dark',dnt:true,lang:'pt'}).then(n=>n?ok():fail()).catch(fail)});return}
+    if(yt){el.innerHTML=`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="Vídeo do YouTube" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;return}
+    el.innerHTML=`<blockquote class="instagram-media" data-instgrm-permalink="${esc(url)}" data-instgrm-version="14" style="width:100%;min-width:280px;margin:0"><a href="${esc(url)}" target="_blank" rel="noopener">Abrir post ↗</a></blockquote>`;
+    script('https://www.instagram.com/embed.js',()=>window.instgrm&&instgrm.Embeds.process());
+    const kk=k;setTimeout(()=>{if(k!==kk)return;el.querySelector('iframe')?ok():fail()},8000);
+  }
+  tryOne();
 }
 let io;function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mount(e.target);io.unobserve(e.target)}}),{rootMargin:'300px'});document.querySelectorAll('.embed').forEach(e=>io.observe(e))}
 

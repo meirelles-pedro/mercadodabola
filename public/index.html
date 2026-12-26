@@ -133,7 +133,7 @@ const K=c=>CLUBS[c]||EXTRA[c];
 const WIKI={'Athletico':'Club Athletico Paranaense','Atlético-MG':'Clube Atlético Mineiro','Bahia':'Esporte Clube Bahia','Bragantino':'Red Bull Bragantino','Corinthians':'Sport Club Corinthians Paulista','Coritiba':'Coritiba Foot Ball Club','Cruzeiro':'Cruzeiro Esporte Clube','Flamengo':'Clube de Regatas do Flamengo','Fluminense':'Fluminense Football Club','Fortaleza':'Fortaleza Esporte Clube','Grêmio':'Grêmio Foot-Ball Porto Alegrense','Juventude':'Esporte Clube Juventude','Mirassol':'Mirassol Futebol Clube','Novorizontino':'Grêmio Novorizontino','Palmeiras':'Sociedade Esportiva Palmeiras','Santos':'Santos Futebol Clube','São Paulo':'São Paulo Futebol Clube','Vasco':'Club de Regatas Vasco da Gama','Vila Nova':'Vila Nova Futebol Clube','Vitória':'Esporte Clube Vitória','Goiás':'Goiás Esporte Clube','Internacional':'Sport Club Internacional','Botafogo':'Botafogo de Futebol e Regatas'};
 let CREST={};
 async function loadCrests(){
-  try{const c=JSON.parse(localStorage.getItem('mdb-crests')||'null');if(c&&Date.now()-c.t<6048e5){CREST=c.m;return}}catch(e){}
+  try{const c=JSON.parse(localStorage.getItem('mdb-crests')||'null');if(c&&Date.now()-c.t<6048e5&&Object.keys(c.m||{}).length>10){CREST=c.m;return}}catch(e){}
   try{
     const titles=Object.values(WIKI).join('|');
     const r=await fetch('https://pt.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=160&redirects=1&format=json&origin=*&titles='+encodeURIComponent(titles));
@@ -141,7 +141,7 @@ async function loadCrests(){
     (q.normalized||[]).concat(q.redirects||[]).forEach(x=>back[x.to]=back[x.from]||x.from);
     const byTitle={};Object.values(q.pages||{}).forEach(p=>{if(p.thumbnail)byTitle[p.title]=p.thumbnail.source});
     for(const [club,t] of Object.entries(WIKI)){let u=byTitle[t];if(!u){for(const [to,from] of Object.entries(back))if(from===t&&byTitle[to])u=byTitle[to]}if(u&&/\.(svg|png)/i.test(u))CREST[club]=u}
-    try{localStorage.setItem('mdb-crests',JSON.stringify({t:Date.now(),m:CREST}))}catch(e){}
+    if(Object.keys(CREST).length>10)try{localStorage.setItem('mdb-crests',JSON.stringify({t:Date.now(),m:CREST}))}catch(e){}
   }catch(e){}
 }
 const STAGES=['Especulação','Sondagem','Negociação','Acertado','Oficial'];
@@ -173,7 +173,7 @@ function card(p){
     <div class="prog${cold?' cold':''}" aria-hidden="true">${STAGES.map((_,i)=>`<span style="${!cold&&i<=k?'background:'+SCOL[v.stage]:''}"></span>`).join('')}</div>
     <div class="steps" aria-hidden="true">${SHORT.map((s,i)=>`<span class="${i===k?'on':''}">${s}</span>`).join('')}</div>
     ${others.length?`<div class="also">Também citados: ${others.map(o=>`<b>${esc(o.clube)}</b> (${esc(o.estagio.toLowerCase())})`).join(' · ')}</div>`:''}
-    <div class="embed" data-url="${esc(emb)}"><div class="ph">Carregando post…<a href="${esc(emb)}" target="_blank" rel="noopener">Abrir post ↗</a></div></div>
+    ${emb?`<div class="embed" data-url="${esc(emb)}"><div class="ph">Carregando post…<a href="${esc(emb)}" target="_blank" rel="noopener">Abrir post ↗</a></div></div>`:''}
     <div class="foot"><span>${p.fontes} ${p.fontes===1?'fonte':'fontes'}${p.fonte_original?' · orig. '+esc(p.fonte_original):''} · ${fmt(p.ultima)}</span><button aria-expanded="false">Ver posts (${p.posts.length})</button></div>
     <div class="posts">${p.posts.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>@${esc(x.autor)}</b><span>${x.rede==='Twitter'?'X':esc(x.rede)} · ${fmt(x.data)}</span></a>`).join('')}</div>
   </div></article>`;

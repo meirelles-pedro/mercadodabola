@@ -33,6 +33,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .hero h1{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(52px,11vw,112px);line-height:.88;text-transform:uppercase;letter-spacing:.5px}
 .hero h1 em{font-style:normal;color:var(--lime)}
 .hero p{margin:0;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px}
+.lede{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.hero p.src{display:block;color:var(--ink);font-size:15px;line-height:1.45;border-left:3px solid var(--lime);padding-left:12px}
 .live{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(212,255,58,.6);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(212,255,58,0)}100%{box-shadow:0 0 0 0 rgba(212,255,58,0)}}
 </style>
@@ -40,7 +42,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 <div class="wrap">
   <header class="hero">
     <h1>Mercado<br>da <em>bola</em></h1>
-    <p><span class="live"></span><span id="upd">Série A 2027</span></p>
+    <div class="lede"><p class="src">Rumores de contratação da Série A garimpados em posts públicos de redes sociais. Não são confirmações: cada card mostra em que pé está a conversa e quem deu a notícia.</p><p><span class="live"></span><span id="upd">Série A 2027</span></p></div>
   </header>
 </div>
 
@@ -61,7 +63,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .toggle i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
 .toggle[aria-pressed="true"] i{background:var(--lime)}.toggle[aria-pressed="true"] i::after{left:17px;background:#0A0B0D}
 .sh{flex-shrink:0;width:38px;height:44px;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);display:flex;align-items:flex-start;justify-content:center;padding-top:11px;font-family:var(--disp);font-size:15px;letter-spacing:.5px}
-.sh.all{background:#2A2F36;color:var(--ink);font-family:Archivo;font-weight:800;font-size:12px;padding-top:12px}
+.crimg{width:40px;height:44px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.sh.all{background:#2A2F36;color:var(--ink);font-family:Archivo;font-weight:800;font-size:9.5px;letter-spacing:.2px;padding-top:14px}
 .summary{padding:18px 0 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .summary h2{margin:0;font-family:var(--disp);font-weight:400;font-size:34px;text-transform:uppercase;line-height:1}
 .summary span{color:var(--muted);font-size:14px}
@@ -83,6 +86,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .hero-c .tag{position:absolute;top:12px;left:14px;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:#0A0B0D}
 .hero-c .dir{position:absolute;top:12px;right:14px;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:#fff;color:#0A0B0D}
 .hero-c .ab{position:absolute;bottom:14px;font-family:var(--disp);font-size:46px;line-height:1;color:rgba(255,255,255,.92);text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hero-c .hc{display:block;width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
 .hero-c .ab.l{left:16px}.hero-c .ab.r{right:16px}
 .hero-c svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%)}
 .body{padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px}
@@ -106,6 +110,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .posts{display:none;flex-direction:column;font-size:13px}.posts.open{display:flex}
 .posts a{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .posts a:hover b{color:var(--lime)}.posts span{color:var(--muted);white-space:nowrap}
+.more{grid-column:1/-1;justify-self:center;min-height:48px;padding:0 28px;border-radius:999px;border:0;background:var(--lime);color:#0A0B0D;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.5px}
+.more span{font-weight:600;text-transform:none;opacity:.7}
 .empty{padding:60px 0;text-align:center;color:var(--muted);grid-column:1/-1}
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.name{font-size:30px}}
 </style>
@@ -124,15 +130,29 @@ Os rumores vêm de posts públicos no X, Instagram e YouTube sobre os 20 clubes 
 const CLUBS={'Athletico':['CAP','#C8102E','#fff'],'Atlético-MG':['CAM','#1B1D20','#fff'],'Bahia':['BAH','#0050A0','#fff'],'Bragantino':['RBB','#D50032','#fff'],'Corinthians':['COR','#1B1D20','#fff'],'Coritiba':['CFC','#00594C','#fff'],'Cruzeiro':['CRU','#1C3F94','#fff'],'Flamengo':['FLA','#C8102E','#fff'],'Fluminense':['FLU','#7A1E3A','#fff'],'Fortaleza':['FOR','#1F4EA8','#fff'],'Grêmio':['GRE','#0D80BF','#fff'],'Juventude':['JUV','#00843D','#fff'],'Mirassol':['MIR','#F2C500','#0A0B0D'],'Novorizontino':['NOV','#F2C500','#0A0B0D'],'Palmeiras':['PAL','#006437','#fff'],'Santos':['SAN','#2B2B2B','#fff'],'São Paulo':['SAO','#C8102E','#fff'],'Vasco':['VAS','#1B1D20','#fff'],'Vila Nova':['VIL','#B3121F','#fff'],'Vitória':['VIT','#C8102E','#fff']};
 const EXTRA={'Goiás':['GOI','#00632F','#fff'],'Internacional':['INT','#E30613','#fff'],'Botafogo':['BOT','#1B1D20','#fff'],'Ceará':['CEA','#1B1D20','#fff'],'Remo':['REM','#1B2A5C','#fff'],'Sport':['SPT','#C8102E','#fff'],'Chapecoense':['CHA','#00843D','#fff'],'Cuiabá':['CUI','#F2C500','#0A0B0D'],'River Plate':['RIV','#E30613','#fff'],'Al-Ahli':['AHL','#00843D','#fff'],'Wolves':['WOL','#F2A900','#0A0B0D']};
 const K=c=>CLUBS[c]||EXTRA[c];
+const WIKI={'Athletico':'Club Athletico Paranaense','Atlético-MG':'Clube Atlético Mineiro','Bahia':'Esporte Clube Bahia','Bragantino':'Red Bull Bragantino','Corinthians':'Sport Club Corinthians Paulista','Coritiba':'Coritiba Foot Ball Club','Cruzeiro':'Cruzeiro Esporte Clube','Flamengo':'Clube de Regatas do Flamengo','Fluminense':'Fluminense Football Club','Fortaleza':'Fortaleza Esporte Clube','Grêmio':'Grêmio Foot-Ball Porto Alegrense','Juventude':'Esporte Clube Juventude','Mirassol':'Mirassol Futebol Clube','Novorizontino':'Grêmio Novorizontino','Palmeiras':'Sociedade Esportiva Palmeiras','Santos':'Santos Futebol Clube','São Paulo':'São Paulo Futebol Clube','Vasco':'Club de Regatas Vasco da Gama','Vila Nova':'Vila Nova Futebol Clube','Vitória':'Esporte Clube Vitória','Goiás':'Goiás Esporte Clube','Internacional':'Sport Club Internacional','Botafogo':'Botafogo de Futebol e Regatas'};
+let CREST={};
+async function loadCrests(){
+  try{const c=JSON.parse(localStorage.getItem('mdb-crests')||'null');if(c&&Date.now()-c.t<6048e5){CREST=c.m;return}}catch(e){}
+  try{
+    const titles=Object.values(WIKI).join('|');
+    const r=await fetch('https://pt.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=160&redirects=1&format=json&origin=*&titles='+encodeURIComponent(titles));
+    const j=await r.json(),q=j.query||{},back={};
+    (q.normalized||[]).concat(q.redirects||[]).forEach(x=>back[x.to]=back[x.from]||x.from);
+    const byTitle={};Object.values(q.pages||{}).forEach(p=>{if(p.thumbnail)byTitle[p.title]=p.thumbnail.source});
+    for(const [club,t] of Object.entries(WIKI)){let u=byTitle[t];if(!u){for(const [to,from] of Object.entries(back))if(from===t&&byTitle[to])u=byTitle[to]}if(u&&/\.(svg|png)/i.test(u))CREST[club]=u}
+    try{localStorage.setItem('mdb-crests',JSON.stringify({t:Date.now(),m:CREST}))}catch(e){}
+  }catch(e){}
+}
 const STAGES=['Especulação','Sondagem','Negociação','Acertado','Oficial'];
 const SCOL={'Especulação':'var(--s0)','Sondagem':'var(--s1)','Negociação':'var(--s2)','Acertado':'var(--s3)','Oficial':'var(--s4)','Esfriou':'var(--sx)'};
 const SHORT=['Especul.','Sondagem','Negoc.','Acertado','Oficial'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const abbr=c=>K(c)?K(c)[0]:(!c||c==='?')?'?':c==='Sem clube'?'—':(c.replace(/[^A-Za-zÀ-ú ]/g,'').split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,3).toUpperCase()||c.slice(0,3).toUpperCase());
 const col=c=>K(c)?K(c)[1]:'#2E333A';
-const sh=c=>{const k=CLUBS[c];return `<span class="sh" style="background:${k?k[1]:'#2E333A'};color:${k?k[2]:'#fff'};${k&&k[1]==='#1B1D20'?'box-shadow:inset 0 0 0 2px #fff':''}">${esc(abbr(c))}</span>`};
+const sh=c=>{if(CREST[c])return `<img class="crimg" src="${esc(CREST[c])}" alt="" loading="lazy" onerror="this.outerHTML=''">`;const k=CLUBS[c];return `<span class="sh" style="background:${k?k[1]:'#2E333A'};color:${k?k[2]:'#fff'};${k&&k[1]==='#1B1D20'?'box-shadow:inset 0 0 0 2px #fff':''}">${esc(abbr(c))}</span>`};
 const fmt=s=>{const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
-let DATA=[],team=null,onlyDone=false;
+let DATA=[],team=null,onlyDone=false,shown=12;const STEP=12;
 const dirOf=(p,t)=>!t?null:p.origem===t?'out':(p.destino===t||p.outros.some(o=>o.clube===t))?'in':null;
 function view(p,t){if(!t||p.origem===t){const tie=p.outros.filter(o=>o.estagio===p.estagio);if(!t&&tie.length&&p.estagio!=='Oficial'&&p.estagio!=='Acertado')return {dest:p.destino,stage:p.estagio,many:[p.destino,...tie.map(o=>o.clube)]};return {dest:p.destino,stage:p.estagio}}if(p.destino===t)return {dest:p.destino,stage:p.estagio};const o=p.outros.find(x=>x.clube===t);return o?{dest:o.clube,stage:o.estagio}:{dest:p.destino,stage:p.estagio}}
 const done=s=>s==='Acertado'||s==='Oficial';
@@ -146,7 +166,7 @@ function card(p){
   return `<article class="card">
   <div class="hero-c" aria-hidden="true"><div class="a" style="background:${col(p.origem)}"></div><div class="b" style="background:${v.many?'#2E333A':col(v.dest)}"></div><div class="fade"></div>
     <span class="tag" style="color:${SCOL[v.stage]}">${esc(v.stage)}</span>${d?`<span class="dir">${d==='in'?'Chega':'Sai'}</span>`:''}
-    <span class="ab l">${esc(abbr(p.origem))}</span><span class="ab r">${v.many?v.many.length+'×':esc(abbr(v.dest))}</span>
+    <span class="ab l">${CREST[p.origem]?`<img class="hc" src="${esc(CREST[p.origem])}" alt="">`:esc(abbr(p.origem))}</span><span class="ab r">${v.many?v.many.length+'×':CREST[v.dest]?`<img class="hc" src="${esc(CREST[v.dest])}" alt="">`:esc(abbr(v.dest))}</span>
     <svg width="44" height="24" viewBox="0 0 44 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l9 9-9 9M17 3l9 9-9 9M31 3l9 9-9 9"/></svg></div>
   <div class="body">
     <div><div class="name">${esc(p.jogador)}</div><div class="route">${esc(p.origem)} → ${esc(many||(v.dest==='?'?'destino em aberto':v.dest))}</div></div>
@@ -160,7 +180,8 @@ function card(p){
 }
 function render(){
   const L=list(),g=document.getElementById('grid');
-  g.innerHTML=L.length?L.map(card).join(''):'<div class="empty">Nada por aqui ainda.</div>';
+  g.innerHTML=L.length?L.slice(0,shown).map(card).join('')+(L.length>shown?`<button class="more" id="more">Carregar mais <span>(${L.length-shown} restantes)</span></button>`:''):'<div class="empty">Nada por aqui ainda.</div>';
+  const m=document.getElementById('more');if(m)m.onclick=()=>{shown+=STEP;render()};
   g.querySelectorAll('.foot button').forEach(b=>b.onclick=()=>{const o=b.closest('.body').querySelector('.posts').classList.toggle('open');b.setAttribute('aria-expanded',o)});
   document.querySelectorAll('.crest').forEach(c=>c.setAttribute('aria-pressed',(c.dataset.c||null)===team));
   document.getElementById('onlyDone').setAttribute('aria-pressed',onlyDone);
@@ -191,16 +212,19 @@ function drawCrests(){
   document.querySelectorAll('.crest').forEach(b=>b.onclick=()=>pick(b.dataset.c||null));
 }
 function pick(c,fromHash){
-  team=c;
+  team=c;shown=STEP;
   if(c){fav=c;try{localStorage.setItem('mdb-time',c)}catch(e){}}
   if(!fromHash)history.replaceState(null,'',c?'#'+slug(c):location.pathname+location.search);
   drawCrests();render();
+  document.getElementById('crests').scrollLeft=0;
+  if(!fromHash){const y=document.querySelector('.summary').getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo({top:y})}
 }
 function fromHash(){const h=location.hash.slice(1);const c=Object.keys(CLUBS).find(k=>slug(k)===h);return c||null}
 addEventListener('hashchange',()=>pick(fromHash(),true));
 team=fromHash();if(team){fav=team}
 drawCrests();
-document.getElementById('onlyDone').onclick=()=>{onlyDone=!onlyDone;render()};
+loadCrests().then(()=>{drawCrests();if(DATA.length)render()});
+document.getElementById('onlyDone').onclick=()=>{onlyDone=!onlyDone;shown=STEP;render()};
 
 fetch('data.json').then(r=>r.json()).then(d=>{
   DATA=d.jogadores;const at=new Date(d.atualizado);

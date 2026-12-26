@@ -207,7 +207,11 @@ function mount(el){
     const yt=url.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);
     if(tw){el.innerHTML='';script('https://platform.twitter.com/widgets.js',()=>{
       if(!(window.twttr&&twttr.widgets&&twttr.widgets.createTweet))return fail();
-      twttr.widgets.createTweet(tw[1],el,{theme:'dark',dnt:true,lang:'pt'}).then(n=>{if(!n)return fail();setTimeout(()=>{const f=el.querySelector('iframe');(f&&f.offsetHeight<150)?fail():ok()},2500)}).catch(fail)});return}
+      const kk=k;let done=false;const fin=good=>{if(done||k!==kk)return;done=true;good?ok():fail()};
+      // tweet apagado: o widget mostra um quadro curto de "Não encontrada" (ou a promessa nunca resolve)
+      const check=t=>setTimeout(()=>{if(done||k!==kk)return;const f=el.querySelector('iframe');const h=f?f.getBoundingClientRect().height:0;
+        if(h>=200)fin(true);else if(t>=6)fin(false);else check(t+1)},t?1200:1500);
+      twttr.widgets.createTweet(tw[1],el,{theme:'dark',dnt:true,lang:'pt'}).then(n=>{if(!n)fin(false)}).catch(()=>fin(false));check(0)});return}
     if(yt){el.innerHTML=`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="Vídeo do YouTube" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;return}
     el.innerHTML=`<blockquote class="instagram-media" data-instgrm-permalink="${esc(url)}" data-instgrm-version="14" style="width:100%;min-width:280px;margin:0"><a href="${esc(url)}" target="_blank" rel="noopener">Abrir post ↗</a></blockquote>`;
     script('https://www.instagram.com/embed.js',()=>window.instgrm&&instgrm.Embeds.process());

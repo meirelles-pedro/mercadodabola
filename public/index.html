@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado da Bola · Série A 2027</title>
+<meta name="claude:search" content="Painel de rumores de contratação do futebol brasileiro, com um card por jogador mostrando clube de origem, destino e o estágio da negociação. O visitante filtra por escudo do time e vê os posts das redes sociais que deram cada notícia. Visual escuro com as cores dos clubes em diagonal, tipografia pesada e uma faixa correndo com os últimos acertos, no estilo de arte de anúncio de reforço.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0B0D;--panel:#14171B;--line:#23272D;--ink:#F3F3EF;--muted:#9AA0A8;--lime:#D4FF3A;
+--s0:#8A9097;--s1:#5B8CFF;--s2:#FF9F2E;--s3:#3DDC84;--s4:#D4FF3A;--sx:#6B7078;--disp:'Anton',Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.ticker{background:var(--lime);color:#0A0B0D;overflow:hidden;white-space:nowrap;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+.ticker .run{display:inline-flex;gap:36px;padding:9px 0;animation:run 60s linear infinite}
+.ticker .run span{display:inline-flex;gap:8px;align-items:center}
+.ticker .run b{font-weight:800;background:#0A0B0D;color:var(--lime);padding:1px 6px;border-radius:3px;font-size:11px}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{padding:34px 0 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hero h1{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(52px,11vw,112px);line-height:.88;text-transform:uppercase;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{margin:0;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px}
+.live{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(212,255,58,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(212,255,58,0)}100%{box-shadow:0 0 0 0 rgba(212,255,58,0)}}
+</style>
+<div class="ticker" aria-label="Últimos acertos"><div class="run" id="ticker"></div></div>
+<div class="wrap">
+  <header class="hero">
+    <h1>Mercado<br>da <em>bola</em></h1>
+    <p><span class="live"></span><span id="upd">Série A 2027</span></p>
+  </header>
+</div>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(10,11,13,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.crests{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.crests::-webkit-scrollbar{display:none}
+.crests{mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.crest.fav small::before{content:'★ ';color:var(--lime)}
+.crest{flex-shrink:0;border:0;background:none;padding:6px 4px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:5px;opacity:.55;scroll-snap-align:start;min-width:56px}
+.crest small{font-size:11px;font-weight:600;color:var(--muted)}
+.crest:hover{opacity:.9}.crest[aria-pressed="true"]{opacity:1;background:#1C2025}
+.crest[aria-pressed="true"] small{color:var(--ink)}
+@media(min-width:1100px){.crests{mask-image:none;-webkit-mask-image:none;gap:2px}.crest{width:47px;min-width:0;padding:6px 0}}
+.toggle{flex-shrink:0;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:13px}
+.toggle i{width:34px;height:20px;border-radius:999px;background:#2A2F36;position:relative;transition:.2s}
+.toggle i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
+.toggle[aria-pressed="true"] i{background:var(--lime)}.toggle[aria-pressed="true"] i::after{left:17px;background:#0A0B0D}
+.sh{flex-shrink:0;width:38px;height:44px;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);display:flex;align-items:flex-start;justify-content:center;padding-top:11px;font-family:var(--disp);font-size:15px;letter-spacing:.5px}
+.sh.all{background:#2A2F36;color:var(--ink);font-family:Archivo;font-weight:800;font-size:12px;padding-top:12px}
+.summary{padding:18px 0 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.summary h2{margin:0;font-family:var(--disp);font-weight:400;font-size:34px;text-transform:uppercase;line-height:1}
+.summary span{color:var(--muted);font-size:14px}
+@media(max-width:640px){.bar .wrap{flex-direction:column;align-items:stretch;gap:8px}.toggle{align-self:flex-start}}
+</style>
+<nav class="bar" aria-label="Filtrar por time"><div class="wrap">
+  <div class="crests" id="crests"></div>
+  <button class="toggle" id="onlyDone" aria-pressed="false"><i aria-hidden="true"></i>Só fechados</button>
+</div></nav>
+<div class="wrap"><div class="summary"><h2 id="sumTitle">Todos os times</h2><span id="sumInfo"></span></div></div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;padding:14px 0 48px;align-items:start}
+.card{background:var(--panel);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.hero-c{position:relative;height:150px;overflow:hidden}
+.hero-c .a,.hero-c .b{position:absolute;inset:0}
+.hero-c .b{clip-path:polygon(58% 0,100% 0,100% 100%,40% 100%)}
+.hero-c .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%)}
+.hero-c .tag{position:absolute;top:12px;left:14px;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:#0A0B0D}
+.hero-c .dir{position:absolute;top:12px;right:14px;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:#fff;color:#0A0B0D}
+.hero-c .ab{position:absolute;bottom:14px;font-family:var(--disp);font-size:46px;line-height:1;color:rgba(255,255,255,.92);text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hero-c .ab.l{left:16px}.hero-c .ab.r{right:16px}
+.hero-c svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%)}
+.body{padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px}
+.name{font-family:var(--disp);font-weight:400;font-size:34px;line-height:1;text-transform:uppercase;letter-spacing:.4px}
+.route{font-size:13px;color:var(--muted);margin-top:4px}
+.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.prog span{height:5px;border-radius:2px;background:#262A30}
+.prog.cold span{background:repeating-linear-gradient(90deg,#3A3F46 0 4px,transparent 4px 7px)}
+.steps{display:flex;justify-content:space-between;font-size:10px;color:#6B7078;text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-top:-6px}
+.steps .on{color:var(--ink)}
+.also{font-size:12px;color:var(--muted)}.also b{color:var(--ink);font-weight:700}
+.embed{min-height:110px;border-radius:12px;background:#0F1114;overflow:hidden;display:flex;justify-content:center}
+.embed .ph{align-self:center;padding:20px;text-align:center;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px;align-items:center}
+.embed .ph a{font-weight:700;color:var(--lime);text-decoration:none}
+.embed blockquote{margin:0 auto!important}
+.yt{position:relative;width:100%;aspect-ratio:16/9}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.foot button{border:0;background:none;font-size:12px;font-weight:700;color:var(--ink);min-height:36px;padding:0}
+.posts{display:none;flex-direction:column;font-size:13px}.posts.open{display:flex}
+.posts a{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.posts a:hover b{color:var(--lime)}.posts span{color:var(--muted);white-space:nowrap}
+.empty{padding:60px 0;text-align:center;color:var(--muted);grid-column:1/-1}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.name{font-size:30px}}
+</style>
+<div class="wrap"><main class="grid" id="grid" aria-live="polite"></main></div>
+
+<style>
+.method{border-top:1px solid var(--line);padding:26px 0 56px;font-size:13px;color:var(--muted);max-width:760px}
+.method h2{font-family:var(--disp);font-weight:400;font-size:22px;text-transform:uppercase;color:var(--ink);margin:0 0 6px}
+</style>
+<div class="wrap"><section class="method"><h2>Como funciona</h2>
+Os rumores vêm de posts públicos no X, Instagram e YouTube sobre os 20 clubes da Série A 2027, coletados com a Stilingue. Cada post é lido e classificado: quem é o jogador, de onde sai, para onde vai e em que estágio está a conversa. O estágio de cada jogador é o mais avançado que alguma fonte reportou; "esfriou" quer dizer que a última notícia foi de recusa ou desistência. Opiniões de torcedor não contam como fonte, e movimentações de dirigentes e técnicos ficam de fora. Os posts exibidos pertencem a quem os publicou.
+</section></div>
+
+<script>
+{
+const CLUBS={'Athletico':['CAP','#C8102E','#fff'],'Atlético-MG':['CAM','#1B1D20','#fff'],'Bahia':['BAH','#0050A0','#fff'],'Bragantino':['RBB','#D50032','#fff'],'Corinthians':['COR','#1B1D20','#fff'],'Coritiba':['CFC','#00594C','#fff'],'Cruzeiro':['CRU','#1C3F94','#fff'],'Flamengo':['FLA','#C8102E','#fff'],'Fluminense':['FLU','#7A1E3A','#fff'],'Fortaleza':['FOR','#1F4EA8','#fff'],'Grêmio':['GRE','#0D80BF','#fff'],'Juventude':['JUV','#00843D','#fff'],'Mirassol':['MIR','#F2C500','#0A0B0D'],'Novorizontino':['NOV','#F2C500','#0A0B0D'],'Palmeiras':['PAL','#006437','#fff'],'Santos':['SAN','#2B2B2B','#fff'],'São Paulo':['SAO','#C8102E','#fff'],'Vasco':['VAS','#1B1D20','#fff'],'Vila Nova':['VIL','#B3121F','#fff'],'Vitória':['VIT','#C8102E','#fff']};
+const EXTRA={'Goiás':['GOI','#00632F','#fff'],'Internacional':['INT','#E30613','#fff'],'Botafogo':['BOT','#1B1D20','#fff'],'Ceará':['CEA','#1B1D20','#fff'],'Remo':['REM','#1B2A5C','#fff'],'Sport':['SPT','#C8102E','#fff'],'Chapecoense':['CHA','#00843D','#fff'],'Cuiabá':['CUI','#F2C500','#0A0B0D'],'River Plate':['RIV','#E30613','#fff'],'Al-Ahli':['AHL','#00843D','#fff'],'Wolves':['WOL','#F2A900','#0A0B0D']};
+const K=c=>CLUBS[c]||EXTRA[c];
+const STAGES=['Especulação','Sondagem','Negociação','Acertado','Oficial'];
+const SCOL={'Especulação':'var(--s0)','Sondagem':'var(--s1)','Negociação':'var(--s2)','Acertado':'var(--s3)','Oficial':'var(--s4)','Esfriou':'var(--sx)'};
+const SHORT=['Especul.','Sondagem','Negoc.','Acertado','Oficial'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const abbr=c=>K(c)?K(c)[0]:(!c||c==='?')?'?':c==='Sem clube'?'—':(c.replace(/[^A-Za-zÀ-ú ]/g,'').split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,3).toUpperCase()||c.slice(0,3).toUpperCase());
+const col=c=>K(c)?K(c)[1]:'#2E333A';
+const sh=c=>{const k=CLUBS[c];return `<span class="sh" style="background:${k?k[1]:'#2E333A'};color:${k?k[2]:'#fff'};${k&&k[1]==='#1B1D20'?'box-shadow:inset 0 0 0 2px #fff':''}">${esc(abbr(c))}</span>`};
+const fmt=s=>{const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
+let DATA=[],team=null,onlyDone=false;
+const dirOf=(p,t)=>!t?null:p.origem===t?'out':(p.destino===t||p.outros.some(o=>o.clube===t))?'in':null;
+function view(p,t){if(!t||p.destino===t||p.origem===t)return {dest:p.destino,stage:p.estagio};const o=p.outros.find(x=>x.clube===t);return o?{dest:o.clube,stage:o.estagio}:{dest:p.destino,stage:p.estagio}}
+const done=s=>s==='Acertado'||s==='Oficial';
+const list=()=>DATA.filter(p=>(!team||dirOf(p,team))&&(!onlyDone||done(view(p,team).stage)));
+
+function card(p){
+  const v=view(p,team),d=dirOf(p,team),k=STAGES.indexOf(v.stage),cold=v.stage==='Esfriou';
+  const others=p.outros.filter(o=>o.clube!==v.dest);
+  return `<article class="card">
+  <div class="hero-c" aria-hidden="true"><div class="a" style="background:${col(p.origem)}"></div><div class="b" style="background:${col(v.dest)}"></div><div class="fade"></div>
+    <span class="tag" style="color:${SCOL[v.stage]}">${esc(v.stage)}</span>${d?`<span class="dir">${d==='in'?'Chega':'Sai'}</span>`:''}
+    <span class="ab l">${esc(abbr(p.origem))}</span><span class="ab r">${esc(abbr(v.dest))}</span>
+    <svg width="44" height="24" viewBox="0 0 44 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l9 9-9 9M17 3l9 9-9 9M31 3l9 9-9 9"/></svg></div>
+  <div class="body">
+    <div><div class="name">${esc(p.jogador)}</div><div class="route">${esc(p.origem)} → ${esc(v.dest==='?'?'destino em aberto':v.dest)}</div></div>
+    <div class="prog${cold?' cold':''}" aria-hidden="true">${STAGES.map((_,i)=>`<span style="${!cold&&i<=k?'background:'+SCOL[v.stage]:''}"></span>`).join('')}</div>
+    <div class="steps" aria-hidden="true">${SHORT.map((s,i)=>`<span class="${i===k?'on':''}">${s}</span>`).join('')}</div>
+    ${others.length?`<div class="also">Também citados: ${others.map(o=>`<b>${esc(o.clube)}</b> (${esc(o.estagio.toLowerCase())})`).join(' · ')}</div>`:''}
+    <div class="embed" data-url="${esc(p.embed)}"><div class="ph">Carregando post…<a href="${esc(p.embed)}" target="_blank" rel="noopener">Abrir post ↗</a></div></div>
+    <div class="foot"><span>${p.fontes} ${p.fontes===1?'fonte':'fontes'}${p.fonte_original?' · orig. '+esc(p.fonte_original):''} · ${fmt(p.ultima)}</span><button aria-expanded="false">Ver posts (${p.posts.length})</button></div>
+    <div class="posts">${p.posts.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>@${esc(x.autor)}</b><span>${x.rede==='Twitter'?'X':esc(x.rede)} · ${fmt(x.data)}</span></a>`).join('')}</div>
+  </div></article>`;
+}
+function render(){
+  const L=list(),g=document.getElementById('grid');
+  g.innerHTML=L.length?L.map(card).join(''):'<div class="empty">Nada por aqui ainda.</div>';
+  g.querySelectorAll('.foot button').forEach(b=>b.onclick=()=>{const o=b.closest('.body').querySelector('.posts').classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('.crest').forEach(c=>c.setAttribute('aria-pressed',(c.dataset.c||null)===team));
+  document.getElementById('onlyDone').setAttribute('aria-pressed',onlyDone);
+  document.getElementById('sumTitle').textContent=team||'Todos os times';
+  if(team){const all=DATA.filter(p=>dirOf(p,team)),i=all.filter(p=>dirOf(p,team)==='in').length;document.getElementById('sumInfo').textContent=`${all.length} rumores · ${i} chegando · ${all.length-i} saindo`}
+  else document.getElementById('sumInfo').textContent=`${L.length} jogadores${onlyDone?' com negócio fechado':' no radar'}`;
+  observe();
+}
+const loaded={};
+function script(src,cb){if(!loaded[src])loaded[src]=new Promise(r=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=r;s.onerror=r;document.body.appendChild(s)});loaded[src].then(cb)}
+function mount(el){
+  const url=el.dataset.url;if(el.dataset.done)return;el.dataset.done=1;
+  const yt=url.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);
+  if(yt){el.innerHTML=`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="Vídeo do YouTube" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;return}
+  const ph=el.innerHTML;
+  if(/instagram\.com/.test(url)){el.innerHTML=`<blockquote class="instagram-media" data-instgrm-permalink="${esc(url)}" data-instgrm-version="14" style="width:100%;min-width:280px;margin:0">${ph}</blockquote>`;script('https://www.instagram.com/embed.js',()=>window.instgrm&&instgrm.Embeds.process())}
+  else if(/(twitter|x)\.com/.test(url)){el.innerHTML=`<blockquote class="twitter-tweet" data-theme="dark" data-lang="pt" data-dnt="true"><a href="${esc(url.replace('twitter.com','x.com'))}"></a></blockquote>`;script('https://platform.twitter.com/widgets.js',()=>window.twttr&&twttr.widgets&&twttr.widgets.load(el))}
+  setTimeout(()=>{if(!el.querySelector('iframe'))el.innerHTML=`<div class="ph">Não deu para mostrar o post aqui.<a href="${esc(url)}" target="_blank" rel="noopener">Abrir post ↗</a></div>`},9000);
+}
+let io;function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mount(e.target);io.unobserve(e.target)}}),{rootMargin:'300px'});document.querySelectorAll('.embed').forEach(e=>io.observe(e))}
+
+const slug=c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]+/g,'-');
+let fav=null;try{fav=localStorage.getItem('mdb-time')}catch(e){}
+function drawCrests(){
+  const order=Object.keys(CLUBS).sort((a,b)=>(b===fav)-(a===fav));
+  document.getElementById('crests').innerHTML=`<button class="crest"><span class="sh all">TODOS</span><small>Todos</small></button>`+order.map(c=>`<button class="crest${c===fav?' fav':''}" data-c="${esc(c)}" aria-label="${esc(c)}">${sh(c)}<small>${esc(CLUBS[c][0])}</small></button>`).join('');
+  document.querySelectorAll('.crest').forEach(b=>b.onclick=()=>pick(b.dataset.c||null));
+}
+function pick(c,fromHash){
+  team=c;
+  if(c){fav=c;try{localStorage.setItem('mdb-time',c)}catch(e){}}
+  if(!fromHash)history.replaceState(null,'',c?'#'+slug(c):location.pathname+location.search);
+  drawCrests();render();
+}
+function fromHash(){const h=location.hash.slice(1);const c=Object.keys(CLUBS).find(k=>slug(k)===h);return c||null}
+addEventListener('hashchange',()=>pick(fromHash(),true));
+team=fromHash();if(team){fav=team}
+drawCrests();
+document.getElementById('onlyDone').onclick=()=>{onlyDone=!onlyDone;render()};
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+  DATA=d.jogadores;const at=new Date(d.atualizado);
+  document.getElementById('upd').textContent=`Série A 2027 · atualizado ${at.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}, ${at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
+  const t=DATA.filter(p=>done(p.estagio)).slice(0,14).map(p=>`<span><b>${p.estagio==='Oficial'?'Oficial':'Fechado'}</b>${esc(p.jogador)} · ${esc(abbr(p.origem))} → ${esc(abbr(p.destino))}</span>`).join('');
+  document.getElementById('ticker').innerHTML=t+t;
+  render();
+});
+}
+</script>
+</body>
+</html>

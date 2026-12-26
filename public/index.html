@@ -22,10 +22,12 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 
 <style>
 .ticker{background:var(--lime);color:#0A0B0D;overflow:hidden;white-space:nowrap;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
-.ticker .run{display:inline-flex;gap:36px;padding:9px 0;animation:run 60s linear infinite}
+.ticker{height:36px}
+.ticker .run{display:flex;width:max-content;gap:36px;padding:9px 0 9px 36px;animation:run 45s linear infinite;will-change:transform}
 .ticker .run span{display:inline-flex;gap:8px;align-items:center}
 .ticker .run b{font-weight:800;background:#0A0B0D;color:var(--lime);padding:1px 6px;border-radius:3px;font-size:11px}
-@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes run{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.ticker{overflow-x:auto}}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .hero{padding:34px 0 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .hero h1{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(52px,11vw,112px);line-height:.88;text-transform:uppercase;letter-spacing:.5px}
@@ -92,7 +94,9 @@ button{font-family:inherit;cursor:pointer;color:inherit}a{color:inherit}
 .steps{display:flex;justify-content:space-between;font-size:10px;color:#6B7078;text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-top:-6px}
 .steps .on{color:var(--ink)}
 .also{font-size:12px;color:var(--muted)}.also b{color:var(--ink);font-weight:700}
-.embed{min-height:110px;border-radius:12px;background:#0F1114;overflow:hidden;display:flex;justify-content:center}
+.embed{position:relative;min-height:110px;max-height:460px;border-radius:14px;background:#1C2025;padding:8px;overflow:hidden;display:flex;justify-content:center}
+.embed.tall::after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(20,23,27,0),#14171B 85%);pointer-events:none}
+.embed iframe{border-radius:10px!important}
 .embed .ph{align-self:center;padding:20px;text-align:center;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px;align-items:center}
 .embed .ph a{font-weight:700;color:var(--lime);text-decoration:none}
 .embed blockquote{margin:0 auto!important}
@@ -130,24 +134,26 @@ const sh=c=>{const k=CLUBS[c];return `<span class="sh" style="background:${k?k[1
 const fmt=s=>{const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
 let DATA=[],team=null,onlyDone=false;
 const dirOf=(p,t)=>!t?null:p.origem===t?'out':(p.destino===t||p.outros.some(o=>o.clube===t))?'in':null;
-function view(p,t){if(!t||p.destino===t||p.origem===t)return {dest:p.destino,stage:p.estagio};const o=p.outros.find(x=>x.clube===t);return o?{dest:o.clube,stage:o.estagio}:{dest:p.destino,stage:p.estagio}}
+function view(p,t){if(!t||p.origem===t){const tie=p.outros.filter(o=>o.estagio===p.estagio);if(!t&&tie.length&&p.estagio!=='Oficial'&&p.estagio!=='Acertado')return {dest:p.destino,stage:p.estagio,many:[p.destino,...tie.map(o=>o.clube)]};return {dest:p.destino,stage:p.estagio}}if(p.destino===t)return {dest:p.destino,stage:p.estagio};const o=p.outros.find(x=>x.clube===t);return o?{dest:o.clube,stage:o.estagio}:{dest:p.destino,stage:p.estagio}}
 const done=s=>s==='Acertado'||s==='Oficial';
 const list=()=>DATA.filter(p=>(!team||dirOf(p,team))&&(!onlyDone||done(view(p,team).stage)));
 
 function card(p){
   const v=view(p,team),d=dirOf(p,team),k=STAGES.indexOf(v.stage),cold=v.stage==='Esfriou';
-  const others=p.outros.filter(o=>o.clube!==v.dest);
+  const others=v.many?p.outros.filter(o=>!v.many.includes(o.clube)):p.outros.filter(o=>o.clube!==v.dest);
+  const emb=(p.embeds&&p.embeds[v.dest])||p.embed;
+  const many=v.many?(v.many.length>2?v.many.slice(0,-1).join(', ')+' ou '+v.many.at(-1):v.many.join(' ou ')):null;
   return `<article class="card">
-  <div class="hero-c" aria-hidden="true"><div class="a" style="background:${col(p.origem)}"></div><div class="b" style="background:${col(v.dest)}"></div><div class="fade"></div>
+  <div class="hero-c" aria-hidden="true"><div class="a" style="background:${col(p.origem)}"></div><div class="b" style="background:${v.many?'#2E333A':col(v.dest)}"></div><div class="fade"></div>
     <span class="tag" style="color:${SCOL[v.stage]}">${esc(v.stage)}</span>${d?`<span class="dir">${d==='in'?'Chega':'Sai'}</span>`:''}
-    <span class="ab l">${esc(abbr(p.origem))}</span><span class="ab r">${esc(abbr(v.dest))}</span>
+    <span class="ab l">${esc(abbr(p.origem))}</span><span class="ab r">${v.many?v.many.length+'×':esc(abbr(v.dest))}</span>
     <svg width="44" height="24" viewBox="0 0 44 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l9 9-9 9M17 3l9 9-9 9M31 3l9 9-9 9"/></svg></div>
   <div class="body">
-    <div><div class="name">${esc(p.jogador)}</div><div class="route">${esc(p.origem)} → ${esc(v.dest==='?'?'destino em aberto':v.dest)}</div></div>
+    <div><div class="name">${esc(p.jogador)}</div><div class="route">${esc(p.origem)} → ${esc(many||(v.dest==='?'?'destino em aberto':v.dest))}</div></div>
     <div class="prog${cold?' cold':''}" aria-hidden="true">${STAGES.map((_,i)=>`<span style="${!cold&&i<=k?'background:'+SCOL[v.stage]:''}"></span>`).join('')}</div>
     <div class="steps" aria-hidden="true">${SHORT.map((s,i)=>`<span class="${i===k?'on':''}">${s}</span>`).join('')}</div>
     ${others.length?`<div class="also">Também citados: ${others.map(o=>`<b>${esc(o.clube)}</b> (${esc(o.estagio.toLowerCase())})`).join(' · ')}</div>`:''}
-    <div class="embed" data-url="${esc(p.embed)}"><div class="ph">Carregando post…<a href="${esc(p.embed)}" target="_blank" rel="noopener">Abrir post ↗</a></div></div>
+    <div class="embed" data-url="${esc(emb)}"><div class="ph">Carregando post…<a href="${esc(emb)}" target="_blank" rel="noopener">Abrir post ↗</a></div></div>
     <div class="foot"><span>${p.fontes} ${p.fontes===1?'fonte':'fontes'}${p.fonte_original?' · orig. '+esc(p.fonte_original):''} · ${fmt(p.ultima)}</span><button aria-expanded="false">Ver posts (${p.posts.length})</button></div>
     <div class="posts">${p.posts.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>@${esc(x.autor)}</b><span>${x.rede==='Twitter'?'X':esc(x.rede)} · ${fmt(x.data)}</span></a>`).join('')}</div>
   </div></article>`;
@@ -172,6 +178,7 @@ function mount(el){
   const ph=el.innerHTML;
   if(/instagram\.com/.test(url)){el.innerHTML=`<blockquote class="instagram-media" data-instgrm-permalink="${esc(url)}" data-instgrm-version="14" style="width:100%;min-width:280px;margin:0">${ph}</blockquote>`;script('https://www.instagram.com/embed.js',()=>window.instgrm&&instgrm.Embeds.process())}
   else if(/(twitter|x)\.com/.test(url)){el.innerHTML=`<blockquote class="twitter-tweet" data-theme="dark" data-lang="pt" data-dnt="true"><a href="${esc(url.replace('twitter.com','x.com'))}"></a></blockquote>`;script('https://platform.twitter.com/widgets.js',()=>window.twttr&&twttr.widgets&&twttr.widgets.load(el))}
+  setTimeout(()=>{if(el.querySelector('iframe'))el.classList.add('tall')},2500);
   setTimeout(()=>{if(!el.querySelector('iframe'))el.innerHTML=`<div class="ph">Não deu para mostrar o post aqui.<a href="${esc(url)}" target="_blank" rel="noopener">Abrir post ↗</a></div>`},9000);
 }
 let io;function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mount(e.target);io.unobserve(e.target)}}),{rootMargin:'300px'});document.querySelectorAll('.embed').forEach(e=>io.observe(e))}
@@ -198,7 +205,7 @@ document.getElementById('onlyDone').onclick=()=>{onlyDone=!onlyDone;render()};
 fetch('data.json').then(r=>r.json()).then(d=>{
   DATA=d.jogadores;const at=new Date(d.atualizado);
   document.getElementById('upd').textContent=`Série A 2027 · atualizado ${at.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}, ${at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
-  const t=DATA.filter(p=>done(p.estagio)).slice(0,14).map(p=>`<span><b>${p.estagio==='Oficial'?'Oficial':'Fechado'}</b>${esc(p.jogador)} · ${esc(abbr(p.origem))} → ${esc(abbr(p.destino))}</span>`).join('');
+  const t=DATA.filter(p=>done(p.estagio)).slice(0,8).map(p=>`<span><b>${p.estagio==='Oficial'?'Oficial':'Fechado'}</b>${esc(p.jogador)} · ${esc(abbr(p.origem))} → ${esc(abbr(p.destino))}</span>`).join('');
   document.getElementById('ticker').innerHTML=t+t;
   render();
 });
